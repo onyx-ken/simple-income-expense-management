@@ -5,7 +5,7 @@
 </script>
 
 <div
-	class="relative mb-4 flex min-h-[80px] items-center justify-between rounded bg-gray-50 p-4 shadow"
+	class="app-header mb-4 flex min-h-[80px] items-center justify-between gap-4 rounded bg-gray-50 p-4 shadow"
 >
 	<!-- 왼쪽 버튼 -->
 	<div class="flex gap-2">
@@ -17,7 +17,7 @@
 	</div>
 
 	<!-- 타이틀 -->
-	<h1 class="pointer-events-none absolute inset-x-0 z-0 text-center text-4xl font-bold leading-none">
+	<h1 class="pointer-events-none text-center text-3xl font-bold leading-none">
 		{title}
 	</h1>
 
@@ -30,3 +30,7 @@
 		{/each}
 	</div>
 </div>
+
+<style>
+	@media (max-width: 1050px) { .app-header { flex-wrap: wrap; } h1 { order: -1; width: 100%; font-size: 1.6rem; } }
+</style>

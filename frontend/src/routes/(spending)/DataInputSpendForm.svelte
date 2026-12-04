@@ -1,6 +1,6 @@
 <script>
 	import { apiFetch } from '$lib/utils/opYearStorage.js';
-	import { createEventDispatcher } from 'svelte';
+	import { createEventDispatcher, tick } from 'svelte';
 	import { writable } from 'svelte/store';
 	import { accountsStore, accountsLoading } from '$lib/stores/accounts.js';
 	import BankExcelImport from '../(common)/BankExcelImport.svelte';
@@ -14,6 +14,7 @@
 	let inputSubjects = writable([]); // 선택된 계정의 과목 리스트
 	let inputSubject = ''; // 선택된 과목
 	let inputSummary = ''; // 입력된 적요
+	let summaryInput;
 	let inputAmount = ''; // 입력된 금액 (표시용)
 	let rawInputAmount = ''; // 실제 전송 금액
 	let inputDate = new Date().toISOString().slice(0, 10); // 기본 날짜
@@ -27,6 +28,11 @@
 
 	function handleBankDataImported(event) {
 		dispatch('dataAdded', event.detail);
+	}
+
+	async function restoreInputFocus() {
+		await tick();
+		summaryInput?.focus();
 	}
 
 	$: accounts = $accountsStore;
@@ -280,6 +286,7 @@
 			<input
 				type="text"
 				bind:value={inputSummary}
+				bind:this={summaryInput}
 				on:keydown={handleNameInput}
 				on:keydown={handleInputKeydown}
 				on:blur={() => setTimeout(() => showAutocomplete = false, 100)}
@@ -344,6 +351,7 @@
 		fieldLabel="적요"
 		textColor="text-red-700"
 		on:dataImported={handleBankDataImported}
+		on:resumeInput={restoreInputFocus}
 	/>
 </div>
 

@@ -6,6 +6,7 @@
 	import Spending from './(spending)/Spending.svelte';
 	import Header from './Header.svelte';
 	import Statistics from './(statistics)/Statistics.svelte';
+	import Settlement from './(settlement)/Settlement.svelte';
 	import AccountManager from './(accountManager)/AccountManager.svelte';
 
 	let currentPage = writable('income');
@@ -22,6 +23,7 @@
 	function showStatistics() {
 		currentPage.set('statistics')
 	}
+	function showSettlement() { currentPage.set('settlement'); }
 
 	function showManagement() {
 		currentPage.set('management');
@@ -46,7 +48,8 @@
 		rightButtons={[
 			{ label: '수입', class: 'btn bg-blue-600 hover:bg-blue-500 text-white text-outline-thin', onClick: showIncome },
 			{ label: '지출', class: 'btn bg-red-600 hover:bg-red-500 text-white text-outline-thin', onClick: showSpending },
-			{ label: '통계', class: 'btn bg-green-700 hover:bg-green-600 text-white text-outline-thin', onClick: showStatistics }
+			{ label: '통계', class: 'btn bg-green-700 hover:bg-green-600 text-white text-outline-thin', onClick: showStatistics },
+			{ label: '결산', class: 'btn bg-yellow-400 hover:bg-yellow-300 text-gray-950 border-yellow-500', onClick: showSettlement }
 		]}
 	/>
 
@@ -58,6 +61,8 @@
 			<Spending />
 		{:else if $currentPage === 'statistics'}
 			<Statistics />
+		{:else if $currentPage === 'settlement'}
+			<Settlement />
 		{:else if $currentPage === 'management'}
 			<AccountManager />
 		{/if}

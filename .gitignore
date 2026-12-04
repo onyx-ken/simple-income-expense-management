@@ -39,3 +39,4 @@ Desktop.ini
 /backend/mdb/*_back*.mdb
 *.ldb
 *.laccdb
+/outputs/
